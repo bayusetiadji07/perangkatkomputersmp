@@ -1,0 +1,6 @@
+{
+  "name": "KOMPUTER LAB — Laboratorium Virtual Perangkat Komputer",
+  "description": "Media pembelajaran interaktif Informatika Kelas VII SMP berbasis misi untuk mengeksplorasi perangkat keras komputer, simulasi sistem kerja IPO, tantangan teknisi, dan kuis interaktif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
