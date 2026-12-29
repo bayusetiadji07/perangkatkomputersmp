@@ -70,75 +70,71 @@ function detectSoftwareGl(): boolean {
 
 function createMonitorScreenTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 320;
+  canvas.width = 256;
+  canvas.height = 160;
   const ctx = canvas.getContext('2d')!;
 
-  const bg = ctx.createLinearGradient(0, 0, 512, 320);
+  const bg = ctx.createLinearGradient(0, 0, 256, 160);
   bg.addColorStop(0, '#071426');
   bg.addColorStop(1, '#0d2b45');
   ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 512, 320);
+  ctx.fillRect(0, 0, 256, 160);
 
-  // Subtle grid
-  ctx.strokeStyle = 'rgba(34, 211, 238, 0.12)';
+  ctx.strokeStyle = 'rgba(34, 211, 238, 0.14)';
   ctx.lineWidth = 1;
-  for (let x = 0; x < 512; x += 32) {
+  for (let x = 0; x < 256; x += 24) {
     ctx.beginPath();
     ctx.moveTo(x, 0);
-    ctx.lineTo(x, 320);
+    ctx.lineTo(x, 160);
     ctx.stroke();
   }
-  for (let y = 0; y < 320; y += 32) {
+  for (let y = 0; y < 160; y += 24) {
     ctx.beginPath();
     ctx.moveTo(0, y);
-    ctx.lineTo(512, y);
+    ctx.lineTo(256, y);
     ctx.stroke();
   }
 
-  // Top bar
   ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-  ctx.fillRect(0, 0, 512, 38);
+  ctx.fillRect(0, 0, 256, 20);
   ctx.fillStyle = '#22d3ee';
-  ctx.font = 'bold 16px sans-serif';
-  ctx.fillText('KOMPUTER LAB 3D', 18, 25);
+  ctx.font = 'bold 9px sans-serif';
+  ctx.fillText('KOMPUTER LAB 3D', 10, 13);
   ctx.fillStyle = '#f59e0b';
-  ctx.font = '13px monospace';
+  ctx.font = '7px monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('OUTPUT VISUAL', 494, 25);
+  ctx.fillText('OUTPUT VISUAL', 246, 13);
 
-  // Mock document window
   ctx.textAlign = 'left';
   ctx.fillStyle = '#0f2337';
   ctx.strokeStyle = '#22d3ee';
-  ctx.lineWidth = 2;
-  ctx.fillRect(36, 62, 270, 205);
-  ctx.strokeRect(36, 62, 270, 205);
+  ctx.lineWidth = 1.5;
+  ctx.fillRect(18, 32, 134, 104);
+  ctx.strokeRect(18, 32, 134, 104);
 
   ctx.fillStyle = '#e2e8f0';
-  ctx.font = 'bold 16px sans-serif';
-  ctx.fillText('Laporan Informatika', 54, 96);
+  ctx.font = 'bold 9px sans-serif';
+  ctx.fillText('Laporan Informatika', 28, 49);
   ctx.fillStyle = '#94a3b8';
   for (let i = 0; i < 6; i++) {
-    ctx.fillRect(54, 118 + i * 20, i === 5 ? 130 : 220, 8);
+    ctx.fillRect(28, 60 + i * 10, i === 5 ? 64 : 110, 4);
   }
 
-  // Side diagram bars
   ctx.fillStyle = '#0b192c';
-  ctx.fillRect(326, 62, 150, 205);
+  ctx.fillRect(162, 32, 76, 104);
   const bars = [
-    { label: 'IN', h: 72, color: '#22d3ee' },
-    { label: 'CPU', h: 120, color: '#2563eb' },
-    { label: 'RAM', h: 92, color: '#f59e0b' },
-    { label: 'OUT', h: 104, color: '#0d9488' },
+    { label: 'IN', h: 36, color: '#22d3ee' },
+    { label: 'CPU', h: 60, color: '#2563eb' },
+    { label: 'RAM', h: 46, color: '#f59e0b' },
+    { label: 'OUT', h: 52, color: '#0d9488' },
   ];
   bars.forEach((b, i) => {
-    const bx = 342 + i * 32;
+    const bx = 171 + i * 16;
     ctx.fillStyle = b.color;
-    ctx.fillRect(bx, 232 - b.h, 20, b.h);
+    ctx.fillRect(bx, 116 - b.h, 10, b.h);
     ctx.fillStyle = '#cbd5e1';
-    ctx.font = 'bold 10px monospace';
-    ctx.fillText(b.label, bx - 1, 252);
+    ctx.font = 'bold 6px monospace';
+    ctx.fillText(b.label, bx - 1, 126);
   });
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -148,37 +144,34 @@ function createMonitorScreenTexture(): THREE.CanvasTexture {
 
 function createKeyboardTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 192;
+  canvas.width = 256;
+  canvas.height = 96;
   const ctx = canvas.getContext('2d')!;
   ctx.fillStyle = '#0f172a';
-  ctx.fillRect(0, 0, 512, 192);
-
-  // Subtle top bevel stripe
+  ctx.fillRect(0, 0, 256, 96);
   ctx.fillStyle = '#1e293b';
-  ctx.fillRect(10, 10, 492, 172);
+  ctx.fillRect(5, 5, 246, 86);
 
   const rows = [14, 13, 12, 10];
   rows.forEach((cols, r) => {
-    const keyW = (472 - (cols - 1) * 5) / cols;
-    const y = 22 + r * 30;
+    const keyW = (236 - (cols - 1) * 3) / cols;
+    const y = 11 + r * 15;
     for (let c = 0; c < cols; c++) {
-      const x = 20 + c * (keyW + 5);
+      const x = 10 + c * (keyW + 3);
       ctx.fillStyle = c === 0 && r > 0 ? '#1d4ed8' : '#334155';
-      ctx.fillRect(x, y, keyW, 24);
+      ctx.fillRect(x, y, keyW, 12);
       ctx.fillStyle = '#cbd5e1';
-      ctx.fillRect(x + 4, y + 4, keyW - 8, 3);
+      ctx.fillRect(x + 2, y + 2, keyW - 4, 2);
     }
   });
-  // Spacebar row
   ctx.fillStyle = '#334155';
-  ctx.fillRect(20, 144, 62, 26);
-  ctx.fillRect(88, 144, 52, 26);
+  ctx.fillRect(10, 72, 31, 13);
+  ctx.fillRect(44, 72, 26, 13);
   ctx.fillStyle = '#0891b2';
-  ctx.fillRect(146, 144, 212, 26);
+  ctx.fillRect(73, 72, 106, 13);
   ctx.fillStyle = '#334155';
-  ctx.fillRect(364, 144, 58, 26);
-  ctx.fillRect(428, 144, 64, 26);
+  ctx.fillRect(182, 72, 29, 13);
+  ctx.fillRect(214, 72, 32, 13);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -187,16 +180,16 @@ function createKeyboardTexture(): THREE.CanvasTexture {
 
 function createPaperTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 256;
+  canvas.width = 128;
+  canvas.height = 128;
   const ctx = canvas.getContext('2d')!;
   ctx.fillStyle = '#f8fafc';
-  ctx.fillRect(0, 0, 256, 256);
+  ctx.fillRect(0, 0, 128, 128);
   ctx.fillStyle = '#0d9488';
-  ctx.fillRect(24, 24, 208, 20);
+  ctx.fillRect(12, 12, 104, 10);
   ctx.fillStyle = '#475569';
   for (let i = 0; i < 8; i++) {
-    ctx.fillRect(24, 68 + i * 20, i % 3 === 2 ? 140 : 204, 7);
+    ctx.fillRect(12, 34 + i * 10, i % 3 === 2 ? 70 : 102, 4);
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -205,15 +198,15 @@ function createPaperTexture(): THREE.CanvasTexture {
 
 function createDeskShadowTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 256;
+  canvas.width = 128;
+  canvas.height = 128;
   const ctx = canvas.getContext('2d')!;
-  const grad = ctx.createRadialGradient(128, 128, 24, 128, 128, 122);
+  const grad = ctx.createRadialGradient(64, 64, 12, 64, 64, 61);
   grad.addColorStop(0, 'rgba(0,0,0,0.55)');
   grad.addColorStop(0.65, 'rgba(0,0,0,0.18)');
   grad.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 256, 256);
+  ctx.fillRect(0, 0, 128, 128);
   return new THREE.CanvasTexture(canvas);
 }
 
@@ -302,11 +295,11 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
   const applyHighlightRef = useRef<((id: Lab3DPartId | null) => void) | null>(null);
   const startPresetRef = useRef<((key: CameraPresetKey) => void) | null>(null);
   const requestRenderRef = useRef<(() => void) | null>(null);
-  const dataFlowRef = useRef(true);
+  const dataFlowRef = useRef(false);
   const glassOpenRef = useRef(false);
 
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
-  const [dataFlowOn, setDataFlowOn] = useState(true);
+  const [dataFlowOn, setDataFlowOn] = useState(false);
   const [glassOpen, setGlassOpen] = useState(false);
   const [activePreset, setActivePreset] = useState<CameraPresetKey>('main');
   const [dockCollapsed, setDockCollapsed] = useState(() =>
@@ -377,12 +370,14 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
       const width = container.clientWidth || 800;
       const height = container.clientHeight || 480;
       renderer.setSize(width, height);
-      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.12;
       renderer.shadowMap.enabled = !isSoftwareGl;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.shadowMap.autoUpdate = false;
+      renderer.shadowMap.needsUpdate = !isSoftwareGl;
       renderer.domElement.style.display = 'block';
       renderer.domElement.style.width = '100%';
       renderer.domElement.style.height = '100%';
@@ -421,14 +416,14 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
       controls.maxPolarAngle = Math.PI * 0.49;
       controls.update();
 
-      // Studio 3-point warm/cool lighting
-      const hemi = new THREE.HemisphereLight('#93c5fd', '#0f172a', 1.15);
+      // Studio 3-point warm/cool lighting (no extra PointLight for faster fragment shading)
+      const hemi = new THREE.HemisphereLight('#a5d8ff', '#1e293b', 1.35);
       scene.add(hemi);
 
-      const keyLight = new THREE.DirectionalLight('#fff3db', 2.0);
+      const keyLight = new THREE.DirectionalLight('#fff3db', 2.15);
       keyLight.position.set(5.5, 9, 6);
       keyLight.castShadow = !isSoftwareGl;
-      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.mapSize.set(512, 512);
       keyLight.shadow.camera.left = -6.5;
       keyLight.shadow.camera.right = 6.5;
       keyLight.shadow.camera.top = 6.5;
@@ -437,7 +432,7 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
       keyLight.shadow.normalBias = 0.02;
       scene.add(keyLight);
 
-      const rimLight = new THREE.DirectionalLight('#22d3ee', 1.1);
+      const rimLight = new THREE.DirectionalLight('#22d3ee', 1.25);
       rimLight.position.set(-6, 4.5, -5);
       scene.add(rimLight);
 
@@ -460,8 +455,8 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
       shadowPlane.position.y = -1.58;
       scene.add(shadowPlane);
 
-      // Procedural Textures
-      const maxAniso = renderer.capabilities.getMaxAnisotropy();
+      // Procedural Textures (capped anisotropy for smooth mobile GPU performance)
+      const maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
       const screenTex = createMonitorScreenTexture();
       screenTex.anisotropy = maxAniso;
       const kbTex = createKeyboardTexture();
@@ -685,11 +680,6 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
       caseGroup.position.set(2.25, 0, -0.18);
       scene.add(caseGroup);
 
-      // Soft interior accent light so components read clearly through the glass panel
-      const caseLight = new THREE.PointLight('#67e8f9', 1.15, 2.8, 2);
-      caseLight.position.set(-0.22, 1.32, 0.08);
-      caseGroup.add(caseLight);
-
       const shellGroup = new THREE.Group();
       const towerMat = new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.68, roughness: 0.36 });
       const innerMat = new THREE.MeshStandardMaterial({ color: '#0f172a', metalness: 0.45, roughness: 0.58 });
@@ -744,13 +734,13 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
       );
       registerDevice('case', 'Casing Komputer (Bukan CPU!)', shellGroup, caseGroup);
 
-      // Sliding tempered-glass left panel (NOT in interactables so clicks pass through to internals!)
-      const glassPanelMat = new THREE.MeshPhysicalMaterial({
+      // Sliding tempered-glass left panel (lightweight MeshStandardMaterial; NOT in interactables so clicks pass through!)
+      const glassPanelMat = new THREE.MeshStandardMaterial({
         color: '#93c5fd',
         transparent: true,
-        opacity: 0.18,
-        roughness: 0.08,
-        metalness: 0.08,
+        opacity: 0.16,
+        roughness: 0.1,
+        metalness: 0.12,
         depthWrite: false,
       });
       const glassSide = new THREE.Mesh(new THREE.BoxGeometry(0.03, 1.78, 1.62), glassPanelMat);
@@ -1125,11 +1115,11 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
       ];
 
       const packets: DataPacket[] = [];
-      const packetGeo = new THREE.SphereGeometry(0.052, 10, 10);
+      const packetGeo = new THREE.SphereGeometry(0.052, 8, 6);
       cableDefs.forEach((def, idx) => {
         const vecs = def.pts.map((p) => new THREE.Vector3(...p));
         const curve = new THREE.CatmullRomCurve3(vecs);
-        const tubeGeo = new THREE.TubeGeometry(curve, 24, 0.018, 6, false);
+        const tubeGeo = new THREE.TubeGeometry(curve, 14, 0.018, 5, false);
         const tubeMat = new THREE.MeshStandardMaterial({
           color: def.color,
           emissive: def.color,
@@ -1145,9 +1135,12 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
           packetGeo,
           new THREE.MeshBasicMaterial({ color: def.color })
         );
-        pkt.visible = dataFlowRef.current;
+        const initT = (idx * 0.17 + 0.35) % 1;
+        curve.getPointAt(initT, _vec3);
+        pkt.position.copy(_vec3);
+        pkt.visible = true;
         scene.add(pkt);
-        packets.push({ curve, mesh: pkt, speed: def.speed, t: (idx * 0.17) % 1 });
+        packets.push({ curve, mesh: pkt, speed: def.speed, t: initT });
       });
 
       // Highlighting support
@@ -1196,7 +1189,7 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
 
         const group = activeId ? partGroups[activeId] : undefined;
         if (group) {
-          scene.updateMatrixWorld(true);
+          group.updateWorldMatrix(true, true);
           _selBounds.setFromObject(group);
           _selBounds.expandByScalar(activeId && INTERNAL_IDS_SET.has(activeId) ? 0.03 : 0.05);
           _selBounds.getSize(_selSize);
@@ -1260,15 +1253,15 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
         lastTime = now;
 
         if (transitionActive) {
-          camera.position.x = THREE.MathUtils.damp(camera.position.x, _targetPos.x, 6, dt || 0.016);
-          camera.position.y = THREE.MathUtils.damp(camera.position.y, _targetPos.y, 6, dt || 0.016);
-          camera.position.z = THREE.MathUtils.damp(camera.position.z, _targetPos.z, 6, dt || 0.016);
-          controls.target.x = THREE.MathUtils.damp(controls.target.x, _targetLook.x, 6, dt || 0.016);
-          controls.target.y = THREE.MathUtils.damp(controls.target.y, _targetLook.y, 6, dt || 0.016);
-          controls.target.z = THREE.MathUtils.damp(controls.target.z, _targetLook.z, 6, dt || 0.016);
+          camera.position.x = THREE.MathUtils.damp(camera.position.x, _targetPos.x, 9, dt || 0.016);
+          camera.position.y = THREE.MathUtils.damp(camera.position.y, _targetPos.y, 9, dt || 0.016);
+          camera.position.z = THREE.MathUtils.damp(camera.position.z, _targetPos.z, 9, dt || 0.016);
+          controls.target.x = THREE.MathUtils.damp(controls.target.x, _targetLook.x, 9, dt || 0.016);
+          controls.target.y = THREE.MathUtils.damp(controls.target.y, _targetLook.y, 9, dt || 0.016);
+          controls.target.z = THREE.MathUtils.damp(controls.target.z, _targetLook.z, 9, dt || 0.016);
           if (
-            camera.position.distanceTo(_targetPos) < 0.03 &&
-            controls.target.distanceTo(_targetLook) < 0.03
+            camera.position.distanceTo(_targetPos) < 0.05 &&
+            controls.target.distanceTo(_targetLook) < 0.05
           ) {
             transitionActive = false;
           }
@@ -1276,11 +1269,11 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
 
         // Smoothly open/close glass side panel
         const targetGlassX = glassOpenRef.current ? -1.42 : -0.51;
-        const targetGlassOp = glassOpenRef.current ? 0.0 : 0.18;
+        const targetGlassOp = glassOpenRef.current ? 0.0 : 0.16;
         let glassMoving = false;
-        if (Math.abs(glassSide.position.x - targetGlassX) > 0.005) {
-          glassSide.position.x = THREE.MathUtils.damp(glassSide.position.x, targetGlassX, 7, dt || 0.016);
-          glassPanelMat.opacity = THREE.MathUtils.damp(glassPanelMat.opacity, targetGlassOp, 7, dt || 0.016);
+        if (Math.abs(glassSide.position.x - targetGlassX) > 0.01) {
+          glassSide.position.x = THREE.MathUtils.damp(glassSide.position.x, targetGlassX, 9, dt || 0.016);
+          glassPanelMat.opacity = THREE.MathUtils.damp(glassPanelMat.opacity, targetGlassOp, 9, dt || 0.016);
           glassMoving = true;
         } else {
           glassSide.position.x = targetGlassX;
@@ -1288,10 +1281,9 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
         }
         glassSide.visible = glassPanelMat.opacity > 0.01;
 
-        const showPackets = dataFlowRef.current;
-        for (const p of packets) {
-          p.mesh.visible = showPackets;
-          if (showPackets) {
+        const animatePackets = dataFlowRef.current;
+        if (animatePackets) {
+          for (const p of packets) {
             p.t = (p.t + dt * p.speed) % 1;
             p.curve.getPointAt(p.t, _vec3);
             p.mesh.position.copy(_vec3);
@@ -1301,7 +1293,7 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
         controls.update();
         renderer.render(scene, camera);
 
-        const keepRunning = showPackets || transitionActive || glassMoving;
+        const keepRunning = animatePackets || transitionActive || glassMoving;
         if (keepRunning) {
           if (isSoftwareGl) {
             loopScheduled = true;
@@ -1334,6 +1326,7 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
       const raycaster = new THREE.Raycaster();
       const pointer = new THREE.Vector2();
       let downPos = { x: 0, y: 0 };
+      let isPointerDown = false;
       let lastHover = 0;
 
       const updatePointer = (ev: PointerEvent) => {
@@ -1343,9 +1336,11 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
       };
 
       const onPointerDown = (ev: PointerEvent) => {
+        isPointerDown = true;
         downPos = { x: ev.clientX, y: ev.clientY };
       };
       const onPointerUp = (ev: PointerEvent) => {
+        isPointerDown = false;
         if (Math.hypot(ev.clientX - downPos.x, ev.clientY - downPos.y) > 6) return;
         updatePointer(ev);
         raycaster.setFromCamera(pointer, camera);
@@ -1356,8 +1351,9 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
         }
       };
       const onPointerMove = (ev: PointerEvent) => {
+        if (isPointerDown) return;
         const now = performance.now();
-        if (now - lastHover < 50) return;
+        if (now - lastHover < 80) return;
         lastHover = now;
         updatePointer(ev);
         raycaster.setFromCamera(pointer, camera);
@@ -1403,9 +1399,8 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
       const ro = new ResizeObserver(onResize);
       ro.observe(container);
 
-      // Initial render + loop kick if data flow is on
+      // Single crisp initial frame (0% idle CPU/GPU until user interacts or plays data flow)
       renderer.render(scene, camera);
-      scheduleNext();
 
       return () => {
         disposed = true;
@@ -1417,14 +1412,18 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
         renderer.domElement.removeEventListener('pointerup', onPointerUp);
         renderer.domElement.removeEventListener('pointermove', onPointerMove);
         renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+        const geoSet = new Set<THREE.BufferGeometry>();
+        const matSet = new Set<THREE.Material>();
         scene.traverse((obj) => {
           const mesh = obj as THREE.Mesh;
-          if (mesh.geometry) mesh.geometry.dispose();
+          if (mesh.geometry) geoSet.add(mesh.geometry);
           if (mesh.material) {
-            if (Array.isArray(mesh.material)) mesh.material.forEach((m) => m.dispose());
-            else mesh.material.dispose();
+            if (Array.isArray(mesh.material)) mesh.material.forEach((m) => matSet.add(m));
+            else matSet.add(mesh.material);
           }
         });
+        geoSet.forEach((g) => g.dispose());
+        matSet.forEach((m) => m.dispose());
         disposables.forEach((d) => d.dispose());
         renderer.dispose();
       };
@@ -1529,7 +1528,7 @@ export const ThreeWorkstationLab: React.FC<ThreeWorkstationLabProps> = ({
                 }`}
               >
                 {dataFlowOn ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                <span>Aliran Data: {dataFlowOn ? 'Aktif' : 'Jeda'}</span>
+                <span>{dataFlowOn ? 'Aliran Data: Aktif' : 'Putar Aliran Data'}</span>
               </button>
               <button
                 type="button"

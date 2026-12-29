@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BadgeDef, MissionId, PageId, StudentState } from './types/lab';
 import { BADGES } from './data/badgesData';
 import { MISSIONS } from './data/missionsData';
@@ -8,8 +8,11 @@ import { SidebarNav } from './components/SidebarNav';
 import { HomePage } from './components/HomePage';
 import { LearningMap } from './components/LearningMap';
 import { MissionPage } from './components/MissionPage';
-import { Lab3DPage } from './components/Lab3DPage';
 import { HardwareEncyclopedia } from './components/HardwareEncyclopedia';
+
+const Lab3DPage = lazy(() =>
+  import('./components/Lab3DPage').then((m) => ({ default: m.Lab3DPage }))
+);
 import { KnowledgeChallenge } from './components/KnowledgeChallenge';
 import { AchievementPage } from './components/AchievementPage';
 import { StudentProgress } from './components/StudentProgress';
@@ -139,11 +142,19 @@ export default function App() {
           )}
 
           {activePage === 'lab3d' && (
-            <Lab3DPage
-              exploredInternalIds={state.exploredInternalIds}
-              onExploreInternal={handleMarkInternalExplored}
-              onNavigate={handleNavigate}
-            />
+            <Suspense
+              fallback={
+                <div className="rounded-2xl bg-[#0B1220] border border-white/10 p-12 text-center text-sm text-slate-300">
+                  Memuat Lab 3D…
+                </div>
+              }
+            >
+              <Lab3DPage
+                exploredInternalIds={state.exploredInternalIds}
+                onExploreInternal={handleMarkInternalExplored}
+                onNavigate={handleNavigate}
+              />
+            </Suspense>
           )}
 
           {activePage === 'encyclopedia' && <HardwareEncyclopedia />}

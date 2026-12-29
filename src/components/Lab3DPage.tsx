@@ -1,10 +1,14 @@
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import { ArrowRight, Box, CheckCircle2, Cpu } from 'lucide-react';
 import { CATEGORY_LABELS, getHardwareById } from '../data/hardwareData';
 import { PageId } from '../types/lab';
 import { HardwareIconSvg } from './HardwareIconSvg';
-import { InternalComponentId, ThreePcLab } from './ThreePcLab';
+import type { InternalComponentId } from './ThreePcLab';
 import { Lab3DPartId, ThreeWorkstationLab, WorkstationPartId } from './ThreeWorkstationLab';
+
+const ThreePcLab = lazy(() =>
+  import('./ThreePcLab').then((m) => ({ default: m.ThreePcLab }))
+);
 
 interface Lab3DPageProps {
   exploredInternalIds: string[];
@@ -224,11 +228,19 @@ export const Lab3DPage: React.FC<Lab3DPageProps> = ({
         </div>
       ) : (
         <div className="space-y-4">
-          <ThreePcLab
-            selectedId={selectedInternalId}
-            onSelect={handleSelectInternal}
-            exploredIds={exploredInternalIds}
-          />
+          <Suspense
+            fallback={
+              <div className="w-full h-[400px] sm:h-[460px] rounded-2xl bg-[#091322] border border-white/15 flex items-center justify-center text-sm text-slate-300">
+                Memuat Bedah Internal 3D…
+              </div>
+            }
+          >
+            <ThreePcLab
+              selectedId={selectedInternalId}
+              onSelect={handleSelectInternal}
+              exploredIds={exploredInternalIds}
+            />
+          </Suspense>
 
           <div className="flex flex-wrap gap-2" role="group" aria-label="Pilih komponen internal 3D">
             {INTERNAL_IDS.map((cid) => {

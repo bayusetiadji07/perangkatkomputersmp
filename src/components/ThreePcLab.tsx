@@ -32,40 +32,38 @@ const _vec3 = new THREE.Vector3();
 
 function createPcbTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 512;
+  canvas.width = 256;
+  canvas.height = 256;
   const ctx = canvas.getContext('2d')!;
   ctx.fillStyle = '#0d1f2d';
-  ctx.fillRect(0, 0, 512, 512);
+  ctx.fillRect(0, 0, 256, 256);
 
-  // Subtle circuit grid
-  ctx.strokeStyle = 'rgba(34, 211, 238, 0.16)';
+  ctx.strokeStyle = 'rgba(34, 211, 238, 0.18)';
+  ctx.lineWidth = 1.5;
+  for (let i = 14; i < 244; i += 18) {
+    ctx.beginPath();
+    ctx.moveTo(10, i);
+    ctx.lineTo(70, i);
+    ctx.lineTo(90, i + 8);
+    ctx.lineTo(190, i + 8);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = 'rgba(13, 148, 136, 0.3)';
   ctx.lineWidth = 2;
-  for (let i = 24; i < 488; i += 32) {
+  for (let x = 32; x < 230; x += 28) {
     ctx.beginPath();
-    ctx.moveTo(20, i);
-    ctx.lineTo(140, i);
-    ctx.lineTo(180, i + 16);
-    ctx.lineTo(360, i + 16);
+    ctx.moveTo(x, 14);
+    ctx.lineTo(x, 110);
+    ctx.lineTo(x + 10, 130);
+    ctx.lineTo(x + 10, 240);
     ctx.stroke();
   }
-  ctx.strokeStyle = 'rgba(13, 148, 136, 0.28)';
-  ctx.lineWidth = 3;
-  for (let x = 64; x < 460; x += 48) {
-    ctx.beginPath();
-    ctx.moveTo(x, 30);
-    ctx.lineTo(x, 220);
-    ctx.lineTo(x + 20, 260);
-    ctx.lineTo(x + 20, 480);
-    ctx.stroke();
-  }
-  // Gold solder pads
   ctx.fillStyle = '#f59e0b';
-  for (let i = 0; i < 40; i++) {
-    const px = 40 + ((i * 73) % 430);
-    const py = 40 + ((i * 119) % 430);
+  for (let i = 0; i < 28; i++) {
+    const px = 20 + ((i * 53) % 216);
+    const py = 20 + ((i * 89) % 216);
     ctx.beginPath();
-    ctx.arc(px, py, 3, 0, Math.PI * 2);
+    ctx.arc(px, py, 2, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -76,38 +74,29 @@ function createPcbTexture(): THREE.CanvasTexture {
 
 function createMetalLidTexture(label: string): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 256;
+  canvas.width = 128;
+  canvas.height = 128;
   const ctx = canvas.getContext('2d')!;
-  const grad = ctx.createLinearGradient(0, 0, 256, 256);
+  const grad = ctx.createLinearGradient(0, 0, 128, 128);
   grad.addColorStop(0, '#cbd5e1');
   grad.addColorStop(0.5, '#94a3b8');
   grad.addColorStop(1, '#e2e8f0');
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 256, 256);
+  ctx.fillRect(0, 0, 128, 128);
 
-  // Subtle brushed lines
-  ctx.strokeStyle = 'rgba(15, 23, 42, 0.08)';
-  ctx.lineWidth = 1;
-  for (let y = 0; y < 256; y += 3) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(256, y);
-    ctx.stroke();
-  }
   ctx.strokeStyle = '#334155';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(18, 18, 220, 220);
+  ctx.lineWidth = 3;
+  ctx.strokeRect(9, 9, 110, 110);
 
   ctx.fillStyle = '#0f172a';
-  ctx.font = 'bold 46px monospace';
+  ctx.font = 'bold 26px monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(label, 128, 118);
+  ctx.fillText(label, 64, 58);
 
   ctx.fillStyle = '#0d9488';
-  ctx.font = 'bold 18px sans-serif';
-  ctx.fillText('PROCESSOR', 128, 162);
+  ctx.font = 'bold 10px sans-serif';
+  ctx.fillText('PROCESSOR', 64, 82);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -116,17 +105,16 @@ function createMetalLidTexture(label: string): THREE.CanvasTexture {
 
 function createRadialShadowTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 256;
+  canvas.width = 128;
+  canvas.height = 128;
   const ctx = canvas.getContext('2d')!;
-  const grad = ctx.createRadialGradient(128, 128, 18, 128, 128, 120);
+  const grad = ctx.createRadialGradient(64, 64, 9, 64, 64, 60);
   grad.addColorStop(0, 'rgba(0, 0, 0, 0.65)');
   grad.addColorStop(0.6, 'rgba(0, 0, 0, 0.22)');
   grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 256, 256);
-  const tex = new THREE.CanvasTexture(canvas);
-  return tex;
+  ctx.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(canvas);
 }
 
 function detectSoftwareGl(): boolean {
@@ -202,12 +190,14 @@ export const ThreePcLab: React.FC<ThreePcLabProps> = ({
       const width = container.clientWidth || 640;
       const height = container.clientHeight || 420;
       renderer.setSize(width, height);
-      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.12;
       renderer.shadowMap.enabled = !isSoftwareGl;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.shadowMap.autoUpdate = false;
+      renderer.shadowMap.needsUpdate = !isSoftwareGl;
       renderer.domElement.style.display = 'block';
       renderer.domElement.style.width = '100%';
       renderer.domElement.style.height = '100%';
@@ -255,7 +245,7 @@ export const ThreePcLab: React.FC<ThreePcLabProps> = ({
       const keyLight = new THREE.DirectionalLight('#fff3db', 2.0);
       keyLight.position.set(6, 8, 5);
       keyLight.castShadow = !isSoftwareGl;
-      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.mapSize.set(512, 512);
       keyLight.shadow.camera.left = -6;
       keyLight.shadow.camera.right = 6;
       keyLight.shadow.camera.top = 6;
@@ -288,10 +278,11 @@ export const ThreePcLab: React.FC<ThreePcLabProps> = ({
       scene.add(shadowPlane);
 
       // Procedural Textures
+      const maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
       const pcbTex = createPcbTexture();
-      pcbTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      pcbTex.anisotropy = maxAniso;
       const cpuLidTex = createMetalLidTexture('CPU');
-      cpuLidTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      cpuLidTex.anisotropy = maxAniso;
 
       const disposables: { dispose: () => void }[] = [pcbTex, cpuLidTex, shadowTex, envTex];
       const entries: ExplodeEntry[] = [];
@@ -358,12 +349,12 @@ export const ThreePcLab: React.FC<ThreePcLabProps> = ({
 
       // Tempered Glass Side Panel (slides forward)
       const glassGroup = new THREE.Group();
-      const glassMat = new THREE.MeshPhysicalMaterial({
+      const glassMat = new THREE.MeshStandardMaterial({
         color: '#93c5fd',
-        metalness: 0.05,
-        roughness: 0.08,
+        metalness: 0.12,
+        roughness: 0.1,
         transparent: true,
-        opacity: 0.16,
+        opacity: 0.15,
         depthWrite: false,
       });
       const glassPane = new THREE.Mesh(new THREE.BoxGeometry(3.4, 4.1, 0.06), glassMat);
@@ -682,7 +673,7 @@ export const ThreePcLab: React.FC<ThreePcLabProps> = ({
       const updateSelBox = (activeId: InternalComponentId | null) => {
         const entry = activeId ? entries.find((e) => e.id === activeId) : undefined;
         if (entry) {
-          scene.updateMatrixWorld(true);
+          entry.group.updateWorldMatrix(true, true);
           _selBounds.setFromObject(entry.group);
           _selBounds.expandByScalar(0.06);
           _selBounds.getSize(_selSize);
@@ -762,11 +753,11 @@ export const ThreePcLab: React.FC<ThreePcLabProps> = ({
 
           const diff = Math.abs(explodeTargetRef.current - currentExplode);
           let needsAnother = false;
-          if (diff > 0.002) {
+          if (diff > 0.004) {
             currentExplode = THREE.MathUtils.damp(
               currentExplode,
               explodeTargetRef.current,
-              7,
+              9,
               dt || 0.016
             );
             for (const entry of entries) {
@@ -774,6 +765,7 @@ export const ThreePcLab: React.FC<ThreePcLabProps> = ({
               entry.group.position.copy(_vec3);
             }
             updateSelBox(selectedIdRef.current);
+            if (!isSoftwareGl) renderer.shadowMap.needsUpdate = true;
             needsAnother = true;
           }
 
@@ -805,6 +797,7 @@ export const ThreePcLab: React.FC<ThreePcLabProps> = ({
       const raycaster = new THREE.Raycaster();
       const pointer = new THREE.Vector2();
       let pointerDownPos = { x: 0, y: 0 };
+      let isPointerDown = false;
       let lastHoverCheck = 0;
 
       const updatePointer = (ev: PointerEvent) => {
@@ -814,10 +807,12 @@ export const ThreePcLab: React.FC<ThreePcLabProps> = ({
       };
 
       const onPointerDown = (ev: PointerEvent) => {
+        isPointerDown = true;
         pointerDownPos = { x: ev.clientX, y: ev.clientY };
       };
 
       const onPointerUp = (ev: PointerEvent) => {
+        isPointerDown = false;
         const dist = Math.hypot(ev.clientX - pointerDownPos.x, ev.clientY - pointerDownPos.y);
         if (dist > 6) return; // Dragged orbit controls
         updatePointer(ev);
@@ -832,8 +827,9 @@ export const ThreePcLab: React.FC<ThreePcLabProps> = ({
       };
 
       const onPointerMove = (ev: PointerEvent) => {
+        if (isPointerDown) return;
         const now = performance.now();
-        if (now - lastHoverCheck < 50) return;
+        if (now - lastHoverCheck < 80) return;
         lastHoverCheck = now;
         updatePointer(ev);
         raycaster.setFromCamera(pointer, camera);
@@ -893,14 +889,18 @@ export const ThreePcLab: React.FC<ThreePcLabProps> = ({
         renderer.domElement.removeEventListener('pointerup', onPointerUp);
         renderer.domElement.removeEventListener('pointermove', onPointerMove);
         renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+        const geoSet = new Set<THREE.BufferGeometry>();
+        const matSet = new Set<THREE.Material>();
         scene.traverse((obj) => {
           const mesh = obj as THREE.Mesh;
-          if (mesh.geometry) mesh.geometry.dispose();
+          if (mesh.geometry) geoSet.add(mesh.geometry);
           if (mesh.material) {
-            if (Array.isArray(mesh.material)) mesh.material.forEach((m) => m.dispose());
-            else mesh.material.dispose();
+            if (Array.isArray(mesh.material)) mesh.material.forEach((m) => matSet.add(m));
+            else matSet.add(mesh.material);
           }
         });
+        geoSet.forEach((g) => g.dispose());
+        matSet.forEach((m) => m.dispose());
         disposables.forEach((d) => d.dispose());
         renderer.dispose();
       };
